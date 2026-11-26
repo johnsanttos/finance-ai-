@@ -16,23 +16,35 @@ Sistema web full-stack moderno, responsivo e 100% em português brasileiro para 
 
 ---
 
-## 2. Como Executar Localmente
+## 2. Instalação pela Primeira Vez (via `git clone`)
 
-### Passo 1: Acessar a pasta do projeto
+**Pré-requisitos:** [Node.js 20+](https://nodejs.org/) e [Git](https://git-scm.com/) instalados.
 
-```bash
-cd finance-ai
+### Passo 1: Clonar o repositório e entrar na pasta
+
+```powershell
+git clone https://github.com/johnsanttos/finance-ai-.git
+cd finance-ai-
 ```
 
-### Passo 2: Configurar as variáveis de ambiente (`.env`)
+*(Opcional: para usar a branch de desenvolvimento, rode `git checkout dev`.)*
 
-Copie o arquivo `.env.example` para `.env` (já criado por padrão) e insira sua chave da API de IA:
+### Passo 2: Criar o arquivo `.env`
+
+Copie o arquivo de exemplo `.env.example` para `.env`:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+*(No Linux/Mac: `cp .env.example .env`)*
 
 ```env
 DATABASE_URL="file:./dev.db"
 
-# Chave do Google Gemini (Obtenha gratuitamente em https://aistudio.google.com/apikey)
-GEMINI_API_KEY="sua_chave_gemini_aqui"
+# Opcional: Chave gratuita do Google Gemini (https://aistudio.google.com/apikey)
+# PDFs bancários (Itaú/Santander), planilhas Excel (.xlsx/.csv) e OCR local funcionam 100% gratuitos sem chave.
+GEMINI_API_KEY=""
 GEMINI_MODEL="gemini-2.5-flash"
 
 # Opcional: caso prefira utilizar OpenAI
@@ -40,23 +52,39 @@ OPENAI_API_KEY=""
 OPENAI_MODEL="gpt-4o-mini"
 ```
 
-### Passo 3: Instalar dependências e preparar o banco SQLite
+### Passo 3: Instalar dependências
 
-```bash
+```powershell
 npm install
+```
+
+### Passo 4: Criar o banco de dados SQLite e carregar as categorias iniciais
+
+```powershell
 npm run db:push
 npm run db:seed
 ```
 
-*(O comando `db:seed` cria automaticamente as **18 categorias financeiras padrão**, além das contas iniciais do Nubank, Itaú, Bradesco, Santander, Banco do Brasil e Inter).*
+> **Quer restaurar seus dados de outro PC ou pendrive?**  
+> Em vez de começar vazio, copie o seu arquivo `prisma/dev.db` de backup para dentro da pasta `prisma/` e rode `npx prisma generate`.
 
-### Passo 4: Iniciar o servidor de desenvolvimento
+### Passo 5: Compilar e iniciar o sistema
 
-```bash
-npm run dev
-```
+- **Modo produção (rápido, recomendado para uso diário):**
+  ```powershell
+  npm run build
+  npm start
+  ```
+- **Ou modo desenvolvimento (para editar o código):**
+  ```powershell
+  npm run dev
+  ```
 
 Acesse **`http://localhost:3000`** no navegador.
+
+### Passo 6: Criar o atalho portátil no Windows (opcional)
+
+Depois de rodar `npm run build`, dê duplo clique em **`Criar Atalho na Area de Trabalho.bat`** para criar o ícone **FINANCE AI** na Área de Trabalho (abre sem janela preta). Para encerrar o servidor, use **`Parar FINANCE AI.bat`**.
 
 ---
 
