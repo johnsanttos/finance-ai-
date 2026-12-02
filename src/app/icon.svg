@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="55%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#064e3b"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="55%" stop-color="#2dd4bf"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="bar1" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#059669"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <linearGradient id="bar2" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#0d9488"/>
+      <stop offset="100%" stop-color="#2dd4bf"/>
+    </linearGradient>
+    <linearGradient id="bar3" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#0284c7"/>
+      <stop offset="100%" stop-color="#38bdf8"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Fundo squircle moderno -->
+  <rect x="20" y="20" width="472" height="472" rx="112" fill="url(#bg)" stroke="#34d399" stroke-opacity="0.35" stroke-width="10"/>
+
+  <!-- Barras de crescimento financeiro -->
+  <rect x="114" y="294" width="60" height="106" rx="16" fill="url(#bar1)"/>
+  <rect x="202" y="232" width="60" height="168" rx="16" fill="url(#bar2)"/>
+  <rect x="290" y="176" width="60" height="224" rx="16" fill="url(#bar3)"/>
+
+  <!-- Seta ascendente luminosa -->
+  <path d="M118 240 L218 164 L276 202 L386 112" fill="none" stroke="url(#accent)" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M324 106 L394 106 L394 176" fill="none" stroke="#38bdf8" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Estrela IA (sparkle) -->
+  <path d="M144 102 L152 124 L174 132 L152 140 L144 162 L136 140 L114 132 L136 124 Z" fill="#34d399"/>
+</svg>

@@ -10,7 +10,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -Command ^
   "$s.TargetPath = 'wscript.exe'; " ^
   "$s.Arguments = '\"%APP_DIR%\Abrir FINANCE AI (Sem Janela Preta).vbs\"'; " ^
   "$s.WorkingDirectory = '%APP_DIR%'; " ^
-  "$s.IconLocation = 'shell32.dll,21'; " ^
+  "$s.IconLocation = '%APP_DIR%\public\finance-ai.ico,0'; " ^
   "$s.Description = 'FINANCE AI - Controle Financeiro Portatil'; " ^
   "$s.Save()"
 
